@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Library</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <b>Game Library</b>
+    {% if user %}
+    <nav aria-label="Pages">
+      <a href="{{ url_for('index') }}" {% if view == 'library' %}aria-current="page"{% endif %}>My library</a>
+      <a href="{{ url_for('index', view='browse') }}" {% if view == 'browse' %}aria-current="page"{% endif %}>Find games</a>
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}">
+      {{ user }} <button>Log out</button>
+    </form>
+    {% endif %}
+  </header>
+
+  <main>
+    {% for kind, text in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ kind }}" role="status">{{ text }}</p>
+    {% endfor %}
+
+    {% if not user %}
+    <h1>Log in</h1>
+    <form method="post" action="{{ url_for('login') }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" placeholder="anton.johansson" required autofocus>
+      <button>Log in</button>
+    </form>
+
+    {% elif view == 'browse' %}
+    <h1>Find games</h1>
+    <form method="get" action="{{ url_for('index') }}">
+      <input type="hidden" name="view" value="browse">
+      <input name="q" value="{{ q }}" placeholder="Search by title" aria-label="Search by title" autofocus>
+      <button>Search</button>
+    </form>
+    <table>
+      <tr><th>Title</th><th>Developer</th><th>Year</th><th>Add to library</th></tr>
+      {% for game_id, title, developer, year in results %}
+      <tr>
+        <td>{{ title }}</td>
+        <td>{{ developer }}</td>
+        <td>{{ year }}</td>
+        <td>
+          {% if game_id in owned %}
+          In your library
+          {% else %}
+          <form method="post" action="{{ url_for('add') }}">
+            <input type="hidden" name="game_id" value="{{ game_id }}">
+            <select name="platform_id" aria-label="Platform for {{ title }}">
+              {% for platform_id, name in platforms %}<option value="{{ platform_id }}">{{ name }}</option>{% endfor %}
+            </select>
+            <button aria-label="Add {{ title }}">Add</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No games found.</td></tr>
+      {% endfor %}
+    </table>
+    <nav class="pager" aria-label="Search pages">
+      {% if page > 1 %}<a href="{{ url_for('index', view='browse', q=q or None, page=page - 1) }}">Previous</a>{% else %}<span></span>{% endif %}
+      <span>Page {{ page }}</span>
+      {% if results | length == page_size %}<a href="{{ url_for('index', view='browse', q=q or None, page=page + 1) }}">Next</a>{% else %}<span></span>{% endif %}
+    </nav>
+
+    {% else %}
+    <h1>My library</h1>
+    <table>
+      <tr><th>Title</th><th>Platform</th><th>Hours</th><th>Status and rating</th><th>Log play time</th><th></th></tr>
+      {% for game_id, title, platform, status, rating, minutes in library %}
+      <tr>
+        <td>{{ title }}</td>
+        <td>{{ platform }}</td>
+        <td>{{ ((minutes or 0) / 60) | round(1) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('update') }}">
+            <input type="hidden" name="game_id" value="{{ game_id }}">
+            <select name="status" aria-label="Status for {{ title }}">
+              {% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+            </select>
+            <input type="number" name="rating" min="1" max="10" value="{{ rating or '' }}" placeholder="1-10" aria-label="Rating for {{ title }}, 1 to 10">
+            <button>Save</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('play') }}">
+            <input type="hidden" name="game_id" value="{{ game_id }}">
+            <input type="number" name="minutes" min="1" placeholder="minutes" required aria-label="Minutes played of {{ title }}">
+            <button>Log</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('remove') }}">
+            <input type="hidden" name="game_id" value="{{ game_id }}">
+            <button aria-label="Remove {{ title }}">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">Your library is empty. <a href="{{ url_for('index', view='browse') }}">Find a game</a> and add it.</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </main>
+</body>
+</html>

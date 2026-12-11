@@ -1,0 +1,24 @@
+# Starts MySQL for the project and creates the database from the two SQL files.
+# Same idea as the lesson labs. Run with: docker compose up -d
+name: game-library
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      # Nobody logs in as root, so it gets a random password.
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # These run once, when the volume is new. Docker runs them as root.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=game_app_pw mysql --protocol=TCP -h 127.0.0.1 -ugame_app -D GameLibraryDB -e 'SELECT 1' > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+volumes:
+  mysql_data:

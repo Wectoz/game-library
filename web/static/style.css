@@ -1,0 +1,42 @@
+/* Dark page with orange as the one accent colour. */
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #eee;
+  background: #161616;
+}
+
+a { color: #ff8c2a; }
+
+header {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #444;
+}
+header b { color: #ff8c2a; }
+header nav { display: flex; gap: 16px; }
+header form { margin-left: auto; }
+[aria-current] { font-weight: bold; }
+
+h1 { font-size: 1.4rem; }
+
+table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #333; }
+td form { display: flex; gap: 6px; }
+
+input, select, button { font: inherit; border-radius: 4px; padding: 4px 8px; }
+input, select { color: #eee; background: #222; border: 1px solid #555; }
+input[type=number] { width: 6em; }
+button { color: #161616; background: #ff8c2a; border: 0; cursor: pointer; }
+button:hover { background: #ffa550; }
+:focus-visible { outline: 2px solid #ffc080; outline-offset: 2px; }
+
+.pager { display: flex; justify-content: space-between; margin-top: 12px; }
+
+.flash { padding: 8px 12px; border: 1px solid #ff8c2a; }
+.flash.error { border-color: #e55; color: #f99; }
