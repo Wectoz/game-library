@@ -1,6 +1,5 @@
--- Game library: tables, views and the app user
--- Docker runs this file when the server starts for the first time (see compose.yaml).
--- This deletes the database first, so everything starts fresh.
+-- Game library: tables, views and the app user.
+-- Run by Docker on first start (see compose.yaml). Drops the database first.
 
 DROP DATABASE IF EXISTS GameLibraryDB;
 CREATE DATABASE GameLibraryDB;
@@ -41,7 +40,7 @@ CREATE TABLE Games (
     INDEX idx_games_title (title)
 ) ENGINE=InnoDB;
 
--- many-to-many: a game can have several genres and a genre has many games
+-- many-to-many between Games and Genres
 CREATE TABLE GameGenres (
     game_id INT NOT NULL,
     genre_id INT NOT NULL,
@@ -56,23 +55,20 @@ CREATE TABLE GameGenres (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- many-to-many between users and games.
--- one row = one game that a user has in their library.
--- it has its own id (library_id) because PlaySessions points at it
+-- many-to-many between Users and Games: one row is one game a user owns.
+-- Has its own id because PlaySessions points at it.
 CREATE TABLE Library (
     library_id INT NOT NULL AUTO_INCREMENT,
     user_id INT NOT NULL,
     game_id INT NOT NULL,
     platform_id INT NOT NULL,
     status ENUM('backlog', 'playing', 'completed', 'dropped') NOT NULL DEFAULT 'backlog',
-    rating INT,                            -- NULL means not rated yet
+    rating INT,  -- NULL = not rated yet
     added_on DATE NOT NULL,
     PRIMARY KEY (library_id),
-    -- a user can't add the same game twice
     CONSTRAINT uq_library_user_game UNIQUE (user_id, game_id),
     CONSTRAINT chk_library_rating CHECK (rating BETWEEN 1 AND 10),
-    -- if a user is deleted their library goes too,
-    -- but you can't delete a game or platform that someone is using
+    -- a game or platform that is in someone's library can't be deleted
     CONSTRAINT fk_library_user
         FOREIGN KEY (user_id)
         REFERENCES Users(user_id)
@@ -87,7 +83,7 @@ CREATE TABLE Library (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- one-to-many: one library row has many play sessions
+-- one-to-many: a library row has many play sessions
 CREATE TABLE PlaySessions (
     session_id INT NOT NULL AUTO_INCREMENT,
     library_id INT NOT NULL,
@@ -101,12 +97,10 @@ CREATE TABLE PlaySessions (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
 -- Views
--- ------------------------------------------------------------
 
--- A library with names instead of ids, plus how long each game has been played.
--- LEFT JOIN keeps games that have no play sessions yet. Their total_minutes is NULL.
+-- Library with names instead of ids and total minutes played.
+-- LEFT JOIN so games without play sessions are still listed (total_minutes is NULL).
 CREATE OR REPLACE VIEW v_library_overview AS
 SELECT l.library_id,
        g.game_id,
@@ -124,8 +118,8 @@ INNER JOIN Platforms AS p ON p.platform_id = l.platform_id
 LEFT JOIN PlaySessions AS s ON s.library_id = l.library_id
 GROUP BY l.library_id, g.game_id, u.username, g.title, p.platform_name, l.status, l.rating, l.added_on;
 
--- How many people own each game and its average rating.
--- LEFT JOIN keeps games that nobody owns. They get 0 owners.
+-- Owners and average rating per game.
+-- LEFT JOIN so games nobody owns are still listed, with 0 owners.
 CREATE OR REPLACE VIEW v_game_stats AS
 SELECT g.game_id,
        g.title,
@@ -135,12 +129,7 @@ FROM Games AS g
 LEFT JOIN Library AS l ON l.game_id = g.game_id
 GROUP BY g.game_id, g.title;
 
--- ------------------------------------------------------------
--- User for the app
--- ------------------------------------------------------------
-
--- The app and DBeaver log in as this user. Nobody logs in as root.
--- It can read and change rows in this database, but it can't drop tables,
--- create users or touch other databases.
+-- The app logs in as this user instead of root.
+-- It can read and change rows here, nothing else.
 CREATE USER IF NOT EXISTS 'game_app'@'%' IDENTIFIED BY 'game_app_pw';
 GRANT SELECT, INSERT, UPDATE, DELETE ON GameLibraryDB.* TO 'game_app'@'%';
