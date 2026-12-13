@@ -42,6 +42,33 @@ Rules the database checks:
 - If a user is deleted, their library and play sessions are deleted too.
 - A game can't be deleted while someone has it in their library.
 
+## Design choices
+
+- Genres and platforms are their own tables, so each name is only stored once.
+- `Library` has its own id because `PlaySessions` points at it. A user still
+  can't add the same game twice.
+- `GameGenres` has no id of its own. The two columns together are the key.
+- The platform is saved on the library row, since a game can be on several
+  platforms. A user can only have a game on one platform.
+- `status` is an ENUM because the list is short and doesn't change.
+- `rating` can be empty (NULL), which means not rated yet.
+- Play time is not saved. It is added up from `PlaySessions` in a view.
+- Deleting a user also deletes their library and sessions. A game or platform
+  can't be deleted while someone has it in their library.
+- `Games.title` has an index because the app sorts by title.
+
+## Security
+
+- **Permissions:** the app logs in as `game_app`, not root. It can read and
+  change rows in `GameLibraryDB` but can't drop tables or create users.
+- **SQL injection:** every query in `app/app.py` uses `%s` placeholders, so
+  what the user types is sent as a value and never as SQL.
+- **Referential integrity:** foreign keys stop rows from pointing at a user,
+  game or platform that doesn't exist.
+- **Not included:** users have no passwords, and the database password is
+  written in `schema.sql`. That is fine for a school project but not for a
+  real system.
+
 ## How to run it
 
 You need Docker and Python 3. Start MySQL:
@@ -66,6 +93,9 @@ Run the app in the terminal:
 pip install -r app/requirements.txt
 python app/app.py
 ```
+
+If pip refuses to install outside a virtual environment, make one first:
+`python3 -m venv .venv` and `source .venv/bin/activate`.
 
 Or as a web page on http://localhost:5000:
 
