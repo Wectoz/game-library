@@ -1,9 +1,7 @@
-# Game library: a small command line app that uses the database.
-# Run with: python app/app.py
+# Game library: command line app. Run with: python app/app.py
 #
-# Every query uses %s placeholders. What the user types is sent to MySQL
-# as data, separately from the SQL text, so it can never change the query.
-# That is what protects against SQL injection.
+# Every query uses %s placeholders, so what the user types is sent as data
+# and can't change the SQL (protects against SQL injection).
 import os
 
 import mysql.connector
@@ -13,8 +11,7 @@ STATUSES = ["backlog", "playing", "completed", "dropped"]
 
 
 def connect():
-    # The app logs in as game_app, which can only read and change rows.
-    # The values can be changed with environment variables.
+    # game_app can only read and change rows
     return mysql.connector.connect(
         host=os.environ.get("GAME_DB_HOST", "127.0.0.1"),
         port=int(os.environ.get("GAME_DB_PORT", "3308")),
@@ -183,8 +180,7 @@ def main():
                 print("Pick a number from the menu.")
             db.commit()
         except mysql.connector.Error as err:
-            # the database said no, for example the game is already in the
-            # library, the rating is outside 1-10 or the game id doesn't exist
+            # e.g. game already in the library, rating outside 1-10, unknown game id
             db.rollback()
             print(f"The database refused that: {err.msg}")
 
