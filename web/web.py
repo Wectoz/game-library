@@ -41,8 +41,10 @@ class Recorder:
 
     def execute(self, sql, params=()):
         self.cur.execute(sql, params)
-        # statement is the query as it was sent, with the values filled in
-        flash(cleandoc(self.cur.statement), "sql")
+        # statement is the query as it was sent, with the values filled in.
+        # A new user is shown with %s instead, so the password hash never reaches the page.
+        shown = sql if "INSERT INTO Users" in sql else self.cur.statement
+        flash(cleandoc(shown), "sql")
 
     def __getattr__(self, name):
         return getattr(self.cur, name)

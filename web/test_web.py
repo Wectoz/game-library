@@ -37,7 +37,10 @@ assert c.post("/remove", data={"game_id": 40}, headers={"Referer": "http://other
 c.post("/logout")
 new = {"username": "web.test", "email": "web.test@example.com", "password": "long enough"}
 assert "at least 8" in page(c.post("/register", data={**new, "password": "short"}, follow_redirects=True))
-assert "Your library is empty" in page(c.post("/register", data=new, follow_redirects=True))
+registered = page(c.post("/register", data=new, follow_redirects=True))
+assert "Your library is empty" in registered
+cur.execute("SELECT u.password_hash FROM Users AS u WHERE u.username = 'web.test'")
+assert cur.fetchone()[0] not in registered  # the SQL panel does not show the password hash
 c.post("/logout")
 assert "Duplicate entry" in page(c.post("/register", data=new, follow_redirects=True))  # same username twice
 
