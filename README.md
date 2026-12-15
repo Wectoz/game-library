@@ -12,6 +12,7 @@ played and what rating you gave.
 | `database/data.sql` | the test data |
 | `database/queries.sql` | example queries |
 | `database/database-diagram.png` | the ER diagram |
+| `database/GameLibraryDB.erd.json` | the ER diagram as a file for the ERD Editor extension in VS Code |
 | `compose.yaml` | starts MySQL with Docker and loads the two SQL files |
 | `app/` | a small terminal app. All the SQL the app uses is in `app/app.py` |
 | `web/` | the same app as a web page that looks like a game launcher. No SQL here |
