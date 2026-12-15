@@ -16,11 +16,11 @@ played and what rating you gave.
 | `compose.yaml` | starts MySQL with Docker and loads the two SQL files |
 | `app/` | a small terminal app. All the SQL the app uses is in `app/app.py` |
 | `web/` | the same app as a web page that looks like a game launcher. No SQL here |
-| `reflektion.md` | my reflection on the design choices (in Swedish) |
+| `docs/reflektion.md` | my reflection on the design choices (in Swedish) |
 
 ## The database
 
-![ER diagram](database/database-diagram.png)
+![ER diagram](../database/database-diagram.png)
 
 | Table | What it holds |
 |---|---|
@@ -77,7 +77,8 @@ Rules the database checks:
 
 ## How to run it
 
-You need Docker and Python 3. Start MySQL:
+You need Docker and Python 3. Run the commands from the project folder, the
+one above `docs/`. Start MySQL:
 
 ```bash
 docker compose up -d
@@ -124,12 +125,14 @@ On the web page you can:
 Each game has a coloured cover. To get real cover pictures, run
 `python web/get_covers.py` once. It downloads them from Steam and Wikipedia.
 
-Quick checks: `python app/test_app.py` and `python web/test_web.py`.
+Quick checks: `python app/test_app.py` and `python web/test_web.py`. They are
+written for the test data. They use `nightowl` and game 40, Battlefield 1,
+and remove that game from `nightowl`'s library when they are done.
 
 ## AI disclaimer
 
-AI was used for the test data (`database/data.sql`), for the web page in `web/`, and for the password and
-register code in `app/app.py`.
+AI was used for the test data (`database/data.sql`), for the web page in
+`web/`, and for the password and register code in `app/app.py`.
 
 The games in the test data are real. The users, emails, ratings and play
 sessions are made up, and every test user has the same password. The cover
