@@ -106,7 +106,7 @@
           {% if cover(game_id) %}<img src="{{ cover(game_id) }}" alt="" loading="lazy">{% endif %}
         </h2>
         <p class="meta split"><span data-platform="{{ platform }}">{{ platform }}</span><span>{{ ((minutes or 0) / 60) | round(1) }} h</span></p>
-        <p class="meta">{{ status | capitalize }}{% if rating %} · rated {{ rating }}/10{% endif %}</p>
+        <p class="meta">{{ status | capitalize }}{% if rating %} · {{ rating }}/10{% endif %}</p>
         <details>
           <summary>Edit</summary>
           <form method="post" action="{{ url_for('update') }}">

@@ -25,7 +25,7 @@ assert "Expires=" in c.post("/login", data={**who, "keep": "on"}).headers["Set-C
 
 assert "Battlefield 1" not in page(c.get("/"))
 assert "Added to your library" in page(c.post("/add", data={"game_id": 40, "platform_id": 1}, follow_redirects=True))
-assert "rated 7/10" in page(c.post("/update", data={"game_id": 40, "status": "playing", "rating": "7"}, follow_redirects=True))
+assert "Playing · 7/10" in page(c.post("/update", data={"game_id": 40, "status": "playing", "rating": "7"}, follow_redirects=True))
 assert "Play session saved" in page(c.post("/play", data={"game_id": 40, "minutes": 30}, follow_redirects=True))
 assert "Battlefield 1" not in page(c.post("/remove", data={"game_id": 40}, follow_redirects=True))
 
