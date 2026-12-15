@@ -1,42 +1,174 @@
-/* Dark page with orange as the one accent colour. */
-body {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 16px;
-  font: 16px/1.5 system-ui, sans-serif;
-  color: #eee;
-  background: #161616;
+/* Laid out like a game launcher: menu on the left, games as a grid of covers.
+   Dark page with orange as the one accent colour, used for the main action on a page. */
+:root {
+  --bg: #161616;
+  --side: #0f0f0f;
+  --surface: #1e1e1e;
+  --raised: #2a2a2a;
+  --ink: #eee;
+  --muted: #a0a0a0;
+  --accent: #ff8c2a;
 }
 
-a { color: #ff8c2a; }
+body {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100vh;
+  margin: 0;
+  font: 15px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  /* an orange tint at the top that fades into the dark page */
+  background: var(--bg) linear-gradient(#3a2110, var(--bg) 460px) no-repeat;
+}
+
+a { color: var(--accent); }
 
 header {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
   display: flex;
-  gap: 20px;
-  align-items: baseline;
-  padding-bottom: 10px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #444;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px 14px;
+  background: var(--side);
 }
-header b { color: #ff8c2a; }
-header nav { display: flex; gap: 16px; }
-header form { margin-left: auto; }
-[aria-current] { font-weight: bold; }
+header b { display: flex; gap: 10px; align-items: center; padding: 4px 10px 24px; color: var(--accent); font-size: 1.05rem; }
+header nav { display: flex; flex-direction: column; gap: 2px; }
+header nav a { padding: 8px 10px; color: var(--muted); text-decoration: none; border-radius: 6px; }
+header nav a:hover { color: var(--ink); }
+header nav [aria-current] { color: var(--ink); background: var(--raised); }
+header form { display: flex; flex-direction: column; gap: 8px; align-items: start; margin-top: auto; padding: 0 10px; color: var(--muted); overflow-wrap: anywhere; }
 
-h1 { font-size: 1.4rem; }
+main { box-sizing: border-box; width: 100%; max-width: 1320px; padding: 32px 40px 48px; }
 
-table { border-collapse: collapse; width: 100%; margin-top: 16px; }
-th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #333; }
-td form { display: flex; gap: 6px; }
+/* before you log in there is no menu, only the name at the top */
+.guest { display: block; }
+.guest header { position: static; height: auto; padding: 24px 40px 0; background: none; }
+.guest header b { padding: 0; }
+.intro { max-width: 34em; margin: 0 0 32px; font-size: 1.25rem; line-height: 1.4; }
 
-input, select, button { font: inherit; border-radius: 4px; padding: 4px 8px; }
-input, select { color: #eee; background: #222; border: 1px solid #555; }
-input[type=number] { width: 6em; }
-button { color: #161616; background: #ff8c2a; border: 0; cursor: pointer; }
+h1 { margin: 0 0 20px; font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 12px 48px; margin: 0 0 32px; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { font-size: 0.8125rem; color: var(--muted); }
+.stats dd { margin: 0; font-size: 1.75rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 32px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* there are no pictures of the games, so the cover is a colour with the title on it */
+.cover {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin: 0 0 10px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  background: hsl(var(--hue) 38% 26%);
+  border-radius: 8px;
+  transition: transform 0.08s;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.games li:hover .cover { transform: translateY(-3px); }
+.meta { margin: 2px 0; font-size: 0.8125rem; color: var(--muted); }
+/* name on the left, number on the right. A long name is cut with ... so every card is the same height */
+.split { display: flex; gap: 8px; justify-content: space-between; }
+.split span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.split span:last-child { flex: none; }
+.owned { color: var(--ink); }
+.empty { grid-column: 1 / -1; color: var(--muted); }
+
+[data-platform]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--muted); border-radius: 50%; }
+[data-platform^="PlayStation"]::before { background: #4a8cff; }
+[data-platform^="Xbox"]::before { background: #3fbf5f; }
+[data-platform^="Nintendo"]::before { background: #f0504a; }
+
+.games form { display: flex; gap: 6px; margin-top: 8px; }
+.games select, .games input { flex: 1; min-width: 0; }
+/* in the edit panel the status gets its own line, the cover is too narrow for all three */
+.games details form { flex-wrap: wrap; }
+.games details select { flex-basis: 100%; }
+.games summary { width: fit-content; margin-top: 6px; font-size: 0.8125rem; color: var(--muted); cursor: pointer; }
+.games summary:hover { color: var(--ink); }
+
+input, select, button {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 10px;
+  font: inherit;
+  border-radius: 6px;
+}
+input, select { color: var(--ink); background: var(--surface); border: 1px solid #3a3a3a; }
+input::placeholder { color: #777; }
+input:focus, select:focus { border-color: var(--accent); outline: none; }
+
+button {
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+button:active { transform: scale(0.96); }
+button:disabled { opacity: 0.6; cursor: default; }
 button:hover { background: #ffa550; }
+button.quiet { font-weight: 500; color: var(--ink); background: var(--raised); }
+button.quiet:hover { background: #383838; }
+button.link { padding: 0; font-weight: 400; color: var(--muted); background: none; }
+button.link:hover { color: #ff9d9d; }
 :focus-visible { outline: 2px solid #ffc080; outline-offset: 2px; }
 
-.pager { display: flex; justify-content: space-between; margin-top: 12px; }
+/* log in and register next to each other, one field per line */
+.auth { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 56px; }
+.auth form { display: grid; gap: 6px; }
+.auth label { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+.auth button { justify-self: start; margin-top: 16px; }
+.auth .check { display: flex; gap: 8px; align-items: center; margin-top: 14px; color: var(--ink); }
+input[type=checkbox] { width: 16px; height: 16px; padding: 0; accent-color: var(--accent); }
 
-.flash { padding: 8px 12px; border: 1px solid #ff8c2a; }
-.flash.error { border-color: #e55; color: #f99; }
+.search { display: flex; gap: 8px; margin-bottom: 28px; }
+.search input { width: 320px; max-width: 100%; }
+
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; color: var(--muted); }
+.pager a { padding: 6px 14px; color: var(--ink); text-decoration: none; background: var(--raised); border-radius: 6px; }
+.pager a:hover { background: #383838; }
+.pager span:empty { width: 90px; }
+
+/* stays at the top of the window, so you see it when you have scrolled down */
+.flash { position: sticky; top: 12px; z-index: 1; margin: 0 0 24px; padding: 10px 14px; border-radius: 6px; color: #ffc48f; background: #2a1f14; }
+.flash.error { color: #ff9d9d; background: #2c1717; }
+
+.sql { margin-top: 48px; }
+.sql summary { width: fit-content; cursor: pointer; color: var(--muted); }
+.sql summary:hover { color: var(--ink); }
+.sql pre { padding: 10px 14px; font-size: 0.8125rem; background: var(--surface); border-radius: 6px; overflow-x: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .games li:hover .cover { transform: none; }
+}
+
+/* on a phone the menu goes to the top */
+@media (max-width: 760px) {
+  body { display: block; }
+  header, .guest header { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 16px; align-items: center; height: auto; padding: 12px 16px; }
+  header b { padding: 0; }
+  header nav { flex-direction: row; }
+  header form { flex-direction: row; align-items: center; margin: 0 0 0 auto; padding: 0; }
+  main { padding: 20px 16px 32px; }
+  .auth { grid-template-columns: 1fr; gap: 32px; }
+  .games { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px 14px; }
+}

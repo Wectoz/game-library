@@ -5,66 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game Library</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
-<body>
+<body {% if not user %}class="guest"{% endif %}>
   <header>
-    <b>Game Library</b>
+    <b>
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z"/></svg>
+      Game Library
+    </b>
     {% if user %}
     <nav aria-label="Pages">
       <a href="{{ url_for('index') }}" {% if view == 'library' %}aria-current="page"{% endif %}>My library</a>
       <a href="{{ url_for('index', view='browse') }}" {% if view == 'browse' %}aria-current="page"{% endif %}>Find games</a>
     </nav>
     <form method="post" action="{{ url_for('logout') }}">
-      {{ user }} <button>Log out</button>
+      {{ user }} <button class="quiet">Log out</button>
     </form>
     {% endif %}
   </header>
 
   <main>
-    {% for kind, text in get_flashed_messages(with_categories=true) %}
+    {% for kind, text in get_flashed_messages(with_categories=true, category_filter=['ok', 'error']) %}
     <p class="flash {{ kind }}" role="status">{{ text }}</p>
     {% endfor %}
 
     {% if not user %}
+    <p class="intro">Keep track of the games you own, how long you have played them and what you thought of them.</p>
+    <div class="auth">
+    <section>
     <h1>Log in</h1>
     <form method="post" action="{{ url_for('login') }}">
       <label for="username">Username</label>
-      <input id="username" name="username" placeholder="anton.johansson" required autofocus>
+      <input id="username" name="username" placeholder="anton.johansson" required autofocus autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <label class="check"><input type="checkbox" name="keep"> Keep me signed in</label>
       <button>Log in</button>
     </form>
+    </section>
+
+    <section>
+    <h1>Register</h1>
+    <form method="post" action="{{ url_for('register') }}">
+      <label for="new-username">Username</label>
+      <input id="new-username" name="username" maxlength="30" required autocomplete="username">
+      <label for="new-email">Email</label>
+      <input id="new-email" name="email" type="email" maxlength="100" required autocomplete="email">
+      <label for="new-password">Password</label>
+      <input id="new-password" name="password" type="password" minlength="8" required autocomplete="new-password">
+      <label class="check"><input type="checkbox" name="keep"> Keep me signed in</label>
+      <button>Register</button>
+    </form>
+    </section>
+    </div>
 
     {% elif view == 'browse' %}
     <h1>Find games</h1>
-    <form method="get" action="{{ url_for('index') }}">
+    <form class="search" method="get" action="{{ url_for('index') }}">
       <input type="hidden" name="view" value="browse">
       <input name="q" value="{{ q }}" placeholder="Search by title" aria-label="Search by title" autofocus>
       <button>Search</button>
     </form>
-    <table>
-      <tr><th>Title</th><th>Developer</th><th>Year</th><th>Add to library</th></tr>
+    <ul class="games">
       {% for game_id, title, developer, year in results %}
-      <tr>
-        <td>{{ title }}</td>
-        <td>{{ developer }}</td>
-        <td>{{ year }}</td>
-        <td>
-          {% if game_id in owned %}
-          In your library
-          {% else %}
-          <form method="post" action="{{ url_for('add') }}">
-            <input type="hidden" name="game_id" value="{{ game_id }}">
-            <select name="platform_id" aria-label="Platform for {{ title }}">
-              {% for platform_id, name in platforms %}<option value="{{ platform_id }}">{{ name }}</option>{% endfor %}
-            </select>
-            <button aria-label="Add {{ title }}">Add</button>
-          </form>
-          {% endif %}
-        </td>
-      </tr>
+      <li id="game-{{ game_id }}">
+        <h2 class="cover" style="--hue: {{ title | hue }}">
+          {{ title }}
+          {# a game without a picture keeps the coloured cover with the title #}
+          {% if cover(game_id) %}<img src="{{ cover(game_id) }}" alt="">{% endif %}
+        </h2>
+        <p class="meta split"><span title="{{ developer }}">{{ developer }}</span><span>{{ year }}</span></p>
+        {% if game_id in owned %}
+        <p class="meta owned">In your library</p>
+        {% else %}
+        <form method="post" action="{{ url_for('add') }}">
+          <input type="hidden" name="game_id" value="{{ game_id }}">
+          <select name="platform_id" aria-label="Platform for {{ title }}">
+            {% for platform_id, name in platforms %}<option value="{{ platform_id }}">{{ name }}</option>{% endfor %}
+          </select>
+          <button class="quiet" aria-label="Add {{ title }}">Add</button>
+        </form>
+        {% endif %}
+      </li>
       {% else %}
-      <tr><td colspan="4">No games found.</td></tr>
+      <li class="empty">No games found.</li>
       {% endfor %}
-    </table>
+    </ul>
     <nav class="pager" aria-label="Search pages">
       {% if page > 1 %}<a href="{{ url_for('index', view='browse', q=q or None, page=page - 1) }}">Previous</a>{% else %}<span></span>{% endif %}
       <span>Page {{ page }}</span>
@@ -73,41 +99,52 @@
 
     {% else %}
     <h1>My library</h1>
-    <table>
-      <tr><th>Title</th><th>Platform</th><th>Hours</th><th>Status and rating</th><th>Log play time</th><th></th></tr>
+    <dl class="stats">
+      {% for number, label in stats %}<div><dt>{{ label }}</dt><dd>{{ number }}</dd></div>{% endfor %}
+    </dl>
+    <ul class="games">
       {% for game_id, title, platform, status, rating, minutes in library %}
-      <tr>
-        <td>{{ title }}</td>
-        <td>{{ platform }}</td>
-        <td>{{ ((minutes or 0) / 60) | round(1) }}</td>
-        <td>
+      <li id="game-{{ game_id }}">
+        <h2 class="cover" style="--hue: {{ title | hue }}">
+          {{ title }}
+          {# a game without a picture keeps the coloured cover with the title #}
+          {% if cover(game_id) %}<img src="{{ cover(game_id) }}" alt="">{% endif %}
+        </h2>
+        <p class="meta split"><span data-platform="{{ platform }}">{{ platform }}</span><span>{{ ((minutes or 0) / 60) | round(1) }} h</span></p>
+        <p class="meta">{{ status | capitalize }}{% if rating %} · rated {{ rating }}/10{% endif %}</p>
+        <details>
+          <summary>Edit</summary>
           <form method="post" action="{{ url_for('update') }}">
             <input type="hidden" name="game_id" value="{{ game_id }}">
             <select name="status" aria-label="Status for {{ title }}">
               {% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
             </select>
             <input type="number" name="rating" min="1" max="10" value="{{ rating or '' }}" placeholder="1-10" aria-label="Rating for {{ title }}, 1 to 10">
-            <button>Save</button>
+            <button class="quiet">Save</button>
           </form>
-        </td>
-        <td>
           <form method="post" action="{{ url_for('play') }}">
             <input type="hidden" name="game_id" value="{{ game_id }}">
             <input type="number" name="minutes" min="1" placeholder="minutes" required aria-label="Minutes played of {{ title }}">
-            <button>Log</button>
+            <button class="quiet">Log</button>
           </form>
-        </td>
-        <td>
           <form method="post" action="{{ url_for('remove') }}">
             <input type="hidden" name="game_id" value="{{ game_id }}">
-            <button aria-label="Remove {{ title }}">Remove</button>
+            <button class="link" aria-label="Remove {{ title }}">Remove from library</button>
           </form>
-        </td>
-      </tr>
+        </details>
+      </li>
       {% else %}
-      <tr><td colspan="6">Your library is empty. <a href="{{ url_for('index', view='browse') }}">Find a game</a> and add it.</td></tr>
+      <li class="empty">Your library is empty. <a href="{{ url_for('index', view='browse') }}">Find a game</a> and add it.</li>
       {% endfor %}
-    </table>
+    </ul>
+    {% endif %}
+
+    {% set statements = get_flashed_messages(category_filter=['sql']) %}
+    {% if statements %}
+    <details class="sql">
+      <summary>Show the SQL behind this page</summary>
+      {% for statement in statements %}<pre>{{ statement }}</pre>{% endfor %}
+    </details>
     {% endif %}
   </main>
 </body>

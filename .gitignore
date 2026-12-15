@@ -1,2 +1,4 @@
 __pycache__/
 .venv/
+web/static/covers/
+web/secret_key
