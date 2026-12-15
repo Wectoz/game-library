@@ -136,11 +136,11 @@ def index():
 
     if request.args.get("view") == "browse":
         q = request.args.get("q", "")
-        page = max(request.args.get("page", 1, type=int), 1)
+        # shortcut: every match on one page that you scroll, at most 500 games.
+        # Load more while scrolling if the database gets more games than that.
         return render_template(
-            "page.html", user=username, view="browse", q=q, page=page,
-            results=run(app.search_games, q, page),
-            page_size=app.PAGE_SIZE,
+            "page.html", user=username, view="browse", q=q,
+            results=run(app.search_games, q, 1, 500),
             owned=[row[0] for row in library],
             platforms=run(app.list_platforms),
         )

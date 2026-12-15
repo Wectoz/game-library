@@ -143,11 +143,6 @@ input[type=checkbox] { width: 16px; height: 16px; padding: 0; accent-color: var(
 .search { display: flex; gap: 8px; margin-bottom: 28px; }
 .search input { width: 320px; max-width: 100%; }
 
-.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; color: var(--muted); }
-.pager a { padding: 6px 14px; color: var(--ink); text-decoration: none; background: var(--raised); border-radius: 6px; }
-.pager a:hover { background: #383838; }
-.pager span:empty { width: 90px; }
-
 /* stays at the top of the window, so you see it when you have scrolled down */
 .flash { position: sticky; top: 12px; z-index: 1; margin: 0 0 24px; padding: 10px 14px; border-radius: 6px; color: #ffc48f; background: #2a1f14; }
 .flash.error { color: #ff9d9d; background: #2c1717; }

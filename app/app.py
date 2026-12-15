@@ -69,14 +69,14 @@ def register(cur, username, email, password):
     return cur.lastrowid
 
 
-def search_games(cur, text, page):
+def search_games(cur, text, page, size=PAGE_SIZE):
     cur.execute(
         """SELECT g.game_id, g.title, g.developer, g.release_year
            FROM Games AS g
            WHERE g.title LIKE %s
            ORDER BY g.title ASC
            LIMIT %s OFFSET %s""",
-        (f"%{text}%", PAGE_SIZE, (page - 1) * PAGE_SIZE),
+        (f"%{text}%", size, (page - 1) * size),
     )
     return cur.fetchall()
 
