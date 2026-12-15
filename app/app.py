@@ -16,10 +16,10 @@ STATUSES = ["backlog", "playing", "completed", "dropped"]
 def connect():
     # game_app can only read and change rows
     return mysql.connector.connect(
-        host=os.environ.get("GAME_DB_HOST", "127.0.0.1"),
-        port=int(os.environ.get("GAME_DB_PORT", "3308")),
-        user=os.environ.get("GAME_DB_USER", "game_app"),
-        password=os.environ.get("GAME_DB_PASSWORD", "game_app_pw"),
+        host="127.0.0.1",
+        port=3308,
+        user="game_app",
+        password="game_app_pw",
         database="GameLibraryDB",
     )
 
