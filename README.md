@@ -16,6 +16,7 @@ played and what rating you gave.
 | `compose.yaml` | starts MySQL with Docker and loads the two SQL files |
 | `app/` | a small terminal app. All the SQL the app uses is in `app/app.py` |
 | `web/` | the same app as a web page that looks like a game launcher. No SQL here |
+| `reflektion.md` | my reflection on the design choices (in Swedish) |
 
 ## The database
 
