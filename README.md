@@ -8,7 +8,7 @@ played and what rating you gave.
 
 | File | What it is |
 |---|---|
-| `database/schema.sql` | creates the database, the tables, two views and the user the app logs in as |
+| `database/schema.sql` | creates the database, the tables, two views, a stored procedure and the user the app logs in as |
 | `database/data.sql` | the test data |
 | `database/queries.sql` | example queries |
 | `database/database-diagram.png` | the ER diagram |
@@ -56,6 +56,8 @@ Rules the database checks:
 - Deleting a user also deletes their library and sessions. A game or platform
   can't be deleted while someone has it in their library.
 - `Games.title` has an index because the app sorts by title.
+- `p_get_game_stats` is a stored procedure that returns the owners and average
+  rating for one game. It reads from the view `v_game_stats`.
 
 ## Security
 

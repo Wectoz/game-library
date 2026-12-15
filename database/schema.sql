@@ -130,7 +130,23 @@ FROM Games AS g
 LEFT JOIN Library AS l ON l.game_id = g.game_id
 GROUP BY g.game_id, g.title;
 
+-- Stored procedure
+
+-- Owners and average rating for one game.
+-- SQL SECURITY INVOKER: it runs with the rights of the user who calls it.
+DELIMITER $$
+CREATE PROCEDURE p_get_game_stats(IN p_game_id INT)
+    READS SQL DATA
+    SQL SECURITY INVOKER
+BEGIN
+    SELECT v.game_id, v.title, v.owners, v.avg_rating
+    FROM v_game_stats AS v
+    WHERE v.game_id = p_game_id;
+END $$
+DELIMITER ;
+
 -- The app logs in as this user instead of root.
--- It can read and change rows here, nothing else.
+-- It can read and change rows here and call the procedure, nothing else.
 CREATE USER IF NOT EXISTS 'game_app'@'%' IDENTIFIED BY 'game_app_pw';
 GRANT SELECT, INSERT, UPDATE, DELETE ON GameLibraryDB.* TO 'game_app'@'%';
+GRANT EXECUTE ON PROCEDURE GameLibraryDB.p_get_game_stats TO 'game_app'@'%';

@@ -128,3 +128,11 @@ FROM v_game_stats AS v
 WHERE v.owners >= 5
 ORDER BY v.avg_rating DESC, v.title ASC
 LIMIT 10 OFFSET 0;
+
+-- Stored procedure (created in schema.sql)
+
+-- owners and average rating for game 97, Lies of P
+CALL p_get_game_stats(97);
+
+-- game 40 has no owners, so owners is 0 and avg_rating is NULL
+CALL p_get_game_stats(40);
