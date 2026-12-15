@@ -9,6 +9,7 @@ CREATE TABLE Users (
     user_id INT NOT NULL AUTO_INCREMENT,
     username VARCHAR(30) NOT NULL,
     email VARCHAR(100) NOT NULL,
+    password_hash VARCHAR(100) NOT NULL,  -- made by the app, the password itself is never stored
     joined_on DATE NOT NULL,
     PRIMARY KEY (user_id),
     CONSTRAINT uq_users_username UNIQUE (username),
