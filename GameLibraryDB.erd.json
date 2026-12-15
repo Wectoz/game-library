@@ -2,9 +2,29 @@
   "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
   "version": "3.0.0",
   "settings": {
-    "width": 2400,
-    "height": 2000,
-    "databaseName": "GameLibraryDB"
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 1,
+    "show": 431,
+    "database": 4,
+    "databaseName": "GameLibraryDB",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
   },
   "doc": {
     "tableIds": [
@@ -23,127 +43,26 @@
       "fk_PlaySessions_library_id",
       "fk_GameGenres_game_id",
       "fk_GameGenres_genre_id"
-    ],
-    "indexIds": [],
-    "memoIds": []
+    ]
   },
   "collections": {
     "tableEntities": {
-      "Users": {
-        "id": "Users",
-        "name": "Users",
-        "comment": "",
+      "GameGenres": {
+        "id": "GameGenres",
+        "name": "GameGenres",
         "columnIds": [
-          "Users.user_id",
-          "Users.username",
-          "Users.email",
-          "Users.joined_on"
-        ],
-        "seqColumnIds": [
-          "Users.user_id",
-          "Users.username",
-          "Users.email",
-          "Users.joined_on"
+          "GameGenres.game_id",
+          "GameGenres.genre_id"
         ],
         "ui": {
-          "x": 50,
-          "y": 50,
-          "zIndex": 2,
-          "widthName": 60,
-          "widthComment": 60,
-          "color": ""
-        }
-      },
-      "Platforms": {
-        "id": "Platforms",
-        "name": "Platforms",
-        "comment": "",
-        "columnIds": [
-          "Platforms.platform_id",
-          "Platforms.platform_name",
-          "Platforms.manufacturer"
-        ],
-        "seqColumnIds": [
-          "Platforms.platform_id",
-          "Platforms.platform_name",
-          "Platforms.manufacturer"
-        ],
-        "ui": {
-          "x": 50,
-          "y": 330,
-          "zIndex": 2,
-          "widthName": 72,
-          "widthComment": 60,
-          "color": ""
-        }
-      },
-      "Library": {
-        "id": "Library",
-        "name": "Library",
-        "comment": "",
-        "columnIds": [
-          "Library.library_id",
-          "Library.user_id",
-          "Library.game_id",
-          "Library.platform_id",
-          "Library.status",
-          "Library.rating",
-          "Library.added_on"
-        ],
-        "seqColumnIds": [
-          "Library.library_id",
-          "Library.user_id",
-          "Library.game_id",
-          "Library.platform_id",
-          "Library.status",
-          "Library.rating",
-          "Library.added_on"
-        ],
-        "ui": {
-          "x": 650,
-          "y": 50,
-          "zIndex": 2,
-          "widthName": 60,
-          "widthComment": 60,
-          "color": ""
-        }
-      },
-      "PlaySessions": {
-        "id": "PlaySessions",
-        "name": "PlaySessions",
-        "comment": "",
-        "columnIds": [
-          "PlaySessions.session_id",
-          "PlaySessions.library_id",
-          "PlaySessions.played_on",
-          "PlaySessions.minutes"
-        ],
-        "seqColumnIds": [
-          "PlaySessions.session_id",
-          "PlaySessions.library_id",
-          "PlaySessions.played_on",
-          "PlaySessions.minutes"
-        ],
-        "ui": {
-          "x": 650,
-          "y": 420,
-          "zIndex": 2,
-          "widthName": 96,
-          "widthComment": 60,
-          "color": ""
+          "x": 1500,
+          "y": 330
         }
       },
       "Games": {
         "id": "Games",
         "name": "Games",
-        "comment": "",
         "columnIds": [
-          "Games.game_id",
-          "Games.title",
-          "Games.developer",
-          "Games.release_year"
-        ],
-        "seqColumnIds": [
           "Games.game_id",
           "Games.title",
           "Games.developer",
@@ -151,635 +70,382 @@
         ],
         "ui": {
           "x": 1500,
-          "y": 50,
-          "zIndex": 2,
-          "widthName": 60,
-          "widthComment": 60,
-          "color": ""
-        }
-      },
-      "GameGenres": {
-        "id": "GameGenres",
-        "name": "GameGenres",
-        "comment": "",
-        "columnIds": [
-          "GameGenres.game_id",
-          "GameGenres.genre_id"
-        ],
-        "seqColumnIds": [
-          "GameGenres.game_id",
-          "GameGenres.genre_id"
-        ],
-        "ui": {
-          "x": 1500,
-          "y": 330,
-          "zIndex": 2,
-          "widthName": 80,
-          "widthComment": 60,
-          "color": ""
+          "y": 50
         }
       },
       "Genres": {
         "id": "Genres",
         "name": "Genres",
-        "comment": "",
         "columnIds": [
-          "Genres.genre_id",
-          "Genres.genre_name"
-        ],
-        "seqColumnIds": [
           "Genres.genre_id",
           "Genres.genre_name"
         ],
         "ui": {
           "x": 1500,
-          "y": 560,
-          "zIndex": 2,
-          "widthName": 60,
-          "widthComment": 60,
-          "color": ""
+          "y": 560
+        }
+      },
+      "Library": {
+        "id": "Library",
+        "name": "Library",
+        "columnIds": [
+          "Library.library_id",
+          "Library.user_id",
+          "Library.game_id",
+          "Library.platform_id",
+          "Library.status",
+          "Library.rating",
+          "Library.added_on"
+        ],
+        "ui": {
+          "x": 779.4736,
+          "y": 58.4208
+        }
+      },
+      "Platforms": {
+        "id": "Platforms",
+        "name": "Platforms",
+        "columnIds": [
+          "Platforms.platform_id",
+          "Platforms.platform_name",
+          "Platforms.manufacturer"
+        ],
+        "ui": {
+          "x": 50,
+          "y": 330
+        }
+      },
+      "PlaySessions": {
+        "id": "PlaySessions",
+        "name": "PlaySessions",
+        "columnIds": [
+          "PlaySessions.session_id",
+          "PlaySessions.library_id",
+          "PlaySessions.played_on",
+          "PlaySessions.minutes"
+        ],
+        "ui": {
+          "x": 650,
+          "y": 420
+        }
+      },
+      "Users": {
+        "id": "Users",
+        "name": "Users",
+        "columnIds": [
+          "Users.user_id",
+          "Users.username",
+          "Users.email",
+          "Users.password_hash",
+          "Users.joined_on"
+        ],
+        "ui": {
+          "x": 50,
+          "y": 50
         }
       }
     },
     "tableColumnEntities": {
-      "Users.user_id": {
-        "id": "Users.user_id",
-        "tableId": "Users",
-        "name": "user_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 72,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Users.username": {
-        "id": "Users.username",
-        "tableId": "Users",
-        "name": "username",
-        "comment": "",
-        "dataType": "VARCHAR(30)",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 72,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Users.email": {
-        "id": "Users.email",
-        "tableId": "Users",
-        "name": "email",
-        "comment": "",
-        "dataType": "VARCHAR(100)",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 72,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Users.joined_on": {
-        "id": "Users.joined_on",
-        "tableId": "Users",
-        "name": "joined_on",
-        "comment": "",
-        "dataType": "DATE",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 72,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Platforms.platform_id": {
-        "id": "Platforms.platform_id",
-        "tableId": "Platforms",
-        "name": "platform_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 104,
-          "widthComment": 60,
-          "widthDataType": 88,
-          "widthDefault": 60
-        }
-      },
-      "Platforms.platform_name": {
-        "id": "Platforms.platform_name",
-        "tableId": "Platforms",
-        "name": "platform_name",
-        "comment": "",
-        "dataType": "VARCHAR(50)",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 104,
-          "widthComment": 60,
-          "widthDataType": 88,
-          "widthDefault": 60
-        }
-      },
-      "Platforms.manufacturer": {
-        "id": "Platforms.manufacturer",
-        "tableId": "Platforms",
-        "name": "manufacturer",
-        "comment": "",
-        "dataType": "VARCHAR(50)",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 104,
-          "widthComment": 60,
-          "widthDataType": 88,
-          "widthDefault": 60
-        }
-      },
-      "Library.library_id": {
-        "id": "Library.library_id",
-        "tableId": "Library",
-        "name": "library_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.user_id": {
-        "id": "Library.user_id",
-        "tableId": "Library",
-        "name": "user_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 2,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.game_id": {
-        "id": "Library.game_id",
-        "tableId": "Library",
-        "name": "game_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 2,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.platform_id": {
-        "id": "Library.platform_id",
-        "tableId": "Library",
-        "name": "platform_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 2,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.status": {
-        "id": "Library.status",
-        "tableId": "Library",
-        "name": "status",
-        "comment": "",
-        "dataType": "ENUM('backlog','playing','completed','dropped')",
-        "default": "'backlog'",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.rating": {
-        "id": "Library.rating",
-        "tableId": "Library",
-        "name": "rating",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "Library.added_on": {
-        "id": "Library.added_on",
-        "tableId": "Library",
-        "name": "added_on",
-        "comment": "",
-        "dataType": "DATE",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 88,
-          "widthComment": 60,
-          "widthDataType": 376,
-          "widthDefault": 72
-        }
-      },
-      "PlaySessions.session_id": {
-        "id": "PlaySessions.session_id",
-        "tableId": "PlaySessions",
-        "name": "session_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
-      },
-      "PlaySessions.library_id": {
-        "id": "PlaySessions.library_id",
-        "tableId": "PlaySessions",
-        "name": "library_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 2,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
-      },
-      "PlaySessions.played_on": {
-        "id": "PlaySessions.played_on",
-        "tableId": "PlaySessions",
-        "name": "played_on",
-        "comment": "",
-        "dataType": "DATE",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
-      },
-      "PlaySessions.minutes": {
-        "id": "PlaySessions.minutes",
-        "tableId": "PlaySessions",
-        "name": "minutes",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
-      },
-      "Games.game_id": {
-        "id": "Games.game_id",
-        "tableId": "Games",
-        "name": "game_id",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 96,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Games.title": {
-        "id": "Games.title",
-        "tableId": "Games",
-        "name": "title",
-        "comment": "",
-        "dataType": "VARCHAR(100)",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 96,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Games.developer": {
-        "id": "Games.developer",
-        "tableId": "Games",
-        "name": "developer",
-        "comment": "",
-        "dataType": "VARCHAR(100)",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 96,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
-      "Games.release_year": {
-        "id": "Games.release_year",
-        "tableId": "Games",
-        "name": "release_year",
-        "comment": "",
-        "dataType": "INT",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 96,
-          "widthComment": 60,
-          "widthDataType": 96,
-          "widthDefault": 60
-        }
-      },
       "GameGenres.game_id": {
         "id": "GameGenres.game_id",
         "tableId": "GameGenres",
         "name": "game_id",
-        "comment": "",
         "dataType": "INT",
-        "default": "",
-        "options": 10,
-        "ui": {
-          "keys": 3,
-          "widthName": 64,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
+        "options": 10
       },
       "GameGenres.genre_id": {
         "id": "GameGenres.genre_id",
         "tableId": "GameGenres",
         "name": "genre_id",
-        "comment": "",
         "dataType": "INT",
-        "default": "",
-        "options": 10,
-        "ui": {
-          "keys": 3,
-          "widthName": 64,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        }
+        "options": 10
+      },
+      "Games.developer": {
+        "id": "Games.developer",
+        "tableId": "Games",
+        "name": "developer",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "Games.game_id": {
+        "id": "Games.game_id",
+        "tableId": "Games",
+        "name": "game_id",
+        "dataType": "INT",
+        "options": 11
+      },
+      "Games.release_year": {
+        "id": "Games.release_year",
+        "tableId": "Games",
+        "name": "release_year",
+        "dataType": "INT",
+        "options": 8
+      },
+      "Games.title": {
+        "id": "Games.title",
+        "tableId": "Games",
+        "name": "title",
+        "dataType": "VARCHAR(100)",
+        "options": 8
       },
       "Genres.genre_id": {
         "id": "Genres.genre_id",
         "tableId": "Genres",
         "name": "genre_id",
-        "comment": "",
         "dataType": "INT",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 88,
-          "widthDefault": 60
-        }
+        "options": 11
       },
       "Genres.genre_name": {
         "id": "Genres.genre_name",
         "tableId": "Genres",
         "name": "genre_name",
-        "comment": "",
         "dataType": "VARCHAR(30)",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 80,
-          "widthComment": 60,
-          "widthDataType": 88,
-          "widthDefault": 60
-        }
+        "options": 12
+      },
+      "Library.added_on": {
+        "id": "Library.added_on",
+        "tableId": "Library",
+        "name": "added_on",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "Library.game_id": {
+        "id": "Library.game_id",
+        "tableId": "Library",
+        "name": "game_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "Library.library_id": {
+        "id": "Library.library_id",
+        "tableId": "Library",
+        "name": "library_id",
+        "dataType": "INT",
+        "options": 11
+      },
+      "Library.platform_id": {
+        "id": "Library.platform_id",
+        "tableId": "Library",
+        "name": "platform_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "Library.rating": {
+        "id": "Library.rating",
+        "tableId": "Library",
+        "name": "rating",
+        "dataType": "INT",
+        "options": 0
+      },
+      "Library.status": {
+        "id": "Library.status",
+        "tableId": "Library",
+        "name": "status",
+        "dataType": "ENUM('backlog','playing','completed','dropped')",
+        "default": "'backlog'",
+        "options": 8
+      },
+      "Library.user_id": {
+        "id": "Library.user_id",
+        "tableId": "Library",
+        "name": "user_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "Platforms.manufacturer": {
+        "id": "Platforms.manufacturer",
+        "tableId": "Platforms",
+        "name": "manufacturer",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "Platforms.platform_id": {
+        "id": "Platforms.platform_id",
+        "tableId": "Platforms",
+        "name": "platform_id",
+        "dataType": "INT",
+        "options": 11
+      },
+      "Platforms.platform_name": {
+        "id": "Platforms.platform_name",
+        "tableId": "Platforms",
+        "name": "platform_name",
+        "dataType": "VARCHAR(50)",
+        "options": 12
+      },
+      "PlaySessions.library_id": {
+        "id": "PlaySessions.library_id",
+        "tableId": "PlaySessions",
+        "name": "library_id",
+        "dataType": "INT",
+        "options": 8
+      },
+      "PlaySessions.minutes": {
+        "id": "PlaySessions.minutes",
+        "tableId": "PlaySessions",
+        "name": "minutes",
+        "dataType": "INT",
+        "options": 8
+      },
+      "PlaySessions.played_on": {
+        "id": "PlaySessions.played_on",
+        "tableId": "PlaySessions",
+        "name": "played_on",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "PlaySessions.session_id": {
+        "id": "PlaySessions.session_id",
+        "tableId": "PlaySessions",
+        "name": "session_id",
+        "dataType": "INT",
+        "options": 11
+      },
+      "Users.email": {
+        "id": "Users.email",
+        "tableId": "Users",
+        "name": "email",
+        "dataType": "VARCHAR(100)",
+        "options": 12
+      },
+      "Users.joined_on": {
+        "id": "Users.joined_on",
+        "tableId": "Users",
+        "name": "joined_on",
+        "dataType": "DATE",
+        "options": 8
+      },
+      "Users.user_id": {
+        "id": "Users.user_id",
+        "tableId": "Users",
+        "name": "user_id",
+        "dataType": "INT",
+        "options": 11
+      },
+      "Users.username": {
+        "id": "Users.username",
+        "tableId": "Users",
+        "name": "username",
+        "dataType": "VARCHAR(30)",
+        "options": 12
+      },
+      "Users.password_hash": {
+        "id": "Users.password_hash",
+        "tableId": "Users",
+        "name": "password_hash",
+        "dataType": "VARCHAR(100)",
+        "options": 12
       }
     },
     "relationshipEntities": {
-      "fk_Library_user_id": {
-        "id": "fk_Library_user_id",
-        "identification": false,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "onDelete": 4,
-        "onUpdate": 1,
-        "start": {
-          "tableId": "Users",
-          "columnIds": [
-            "Users.user_id"
-          ],
-          "x": 458,
-          "y": 122.0,
-          "direction": 2
-        },
-        "end": {
-          "tableId": "Library",
-          "columnIds": [
-            "Library.user_id"
-          ],
-          "x": 650,
-          "y": 153.5,
-          "direction": 1
-        }
-      },
-      "fk_Library_platform_id": {
-        "id": "fk_Library_platform_id",
-        "identification": false,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "onDelete": 32,
-        "onUpdate": 1,
-        "start": {
-          "tableId": "Platforms",
-          "columnIds": [
-            "Platforms.platform_id"
-          ],
-          "x": 482,
-          "y": 391.5,
-          "direction": 2
-        },
-        "end": {
-          "tableId": "Library",
-          "columnIds": [
-            "Library.platform_id"
-          ],
-          "x": 650,
-          "y": 153.5,
-          "direction": 1
-        }
-      },
-      "fk_Library_game_id": {
-        "id": "fk_Library_game_id",
-        "identification": false,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "onDelete": 32,
-        "onUpdate": 1,
-        "start": {
-          "tableId": "Games",
-          "columnIds": [
-            "Games.game_id"
-          ],
-          "x": 1500,
-          "y": 122.0,
-          "direction": 1
-        },
-        "end": {
-          "tableId": "Library",
-          "columnIds": [
-            "Library.game_id"
-          ],
-          "x": 1366,
-          "y": 153.5,
-          "direction": 2
-        }
-      },
-      "fk_PlaySessions_library_id": {
-        "id": "fk_PlaySessions_library_id",
-        "identification": false,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "onDelete": 4,
-        "onUpdate": 1,
-        "start": {
-          "tableId": "Library",
-          "columnIds": [
-            "Library.library_id"
-          ],
-          "x": 1008.0,
-          "y": 257,
-          "direction": 8
-        },
-        "end": {
-          "tableId": "PlaySessions",
-          "columnIds": [
-            "PlaySessions.library_id"
-          ],
-          "x": 840.0,
-          "y": 420,
-          "direction": 4
-        }
-      },
       "fk_GameGenres_game_id": {
         "id": "fk_GameGenres_game_id",
-        "identification": true,
         "relationshipType": 4,
-        "startRelationshipType": 2,
         "onDelete": 4,
         "onUpdate": 1,
         "start": {
           "tableId": "Games",
           "columnIds": [
             "Games.game_id"
-          ],
-          "x": 1716.0,
-          "y": 194,
-          "direction": 8
+          ]
         },
         "end": {
           "tableId": "GameGenres",
           "columnIds": [
             "GameGenres.game_id"
-          ],
-          "x": 1682.0,
-          "y": 330,
-          "direction": 4
+          ]
         }
       },
       "fk_GameGenres_genre_id": {
         "id": "fk_GameGenres_genre_id",
-        "identification": true,
         "relationshipType": 4,
-        "startRelationshipType": 2,
         "onDelete": 4,
         "onUpdate": 1,
         "start": {
           "tableId": "Genres",
           "columnIds": [
             "Genres.genre_id"
-          ],
-          "x": 1704.0,
-          "y": 560,
-          "direction": 4
+          ]
         },
         "end": {
           "tableId": "GameGenres",
           "columnIds": [
             "GameGenres.genre_id"
-          ],
-          "x": 1682.0,
-          "y": 432,
-          "direction": 8
+          ]
+        }
+      },
+      "fk_Library_game_id": {
+        "id": "fk_Library_game_id",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "Games",
+          "columnIds": [
+            "Games.game_id"
+          ]
+        },
+        "end": {
+          "tableId": "Library",
+          "columnIds": [
+            "Library.game_id"
+          ]
+        }
+      },
+      "fk_Library_platform_id": {
+        "id": "fk_Library_platform_id",
+        "relationshipType": 4,
+        "onDelete": 32,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "Platforms",
+          "columnIds": [
+            "Platforms.platform_id"
+          ]
+        },
+        "end": {
+          "tableId": "Library",
+          "columnIds": [
+            "Library.platform_id"
+          ]
+        }
+      },
+      "fk_Library_user_id": {
+        "id": "fk_Library_user_id",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "Users",
+          "columnIds": [
+            "Users.user_id"
+          ]
+        },
+        "end": {
+          "tableId": "Library",
+          "columnIds": [
+            "Library.user_id"
+          ]
+        }
+      },
+      "fk_PlaySessions_library_id": {
+        "id": "fk_PlaySessions_library_id",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "Library",
+          "columnIds": [
+            "Library.library_id"
+          ]
+        },
+        "end": {
+          "tableId": "PlaySessions",
+          "columnIds": [
+            "PlaySessions.library_id"
+          ]
         }
       }
-    },
-    "indexEntities": {},
-    "indexColumnEntities": {},
-    "memoEntities": {}
-  },
-  "lww": {}
+    }
+  }
 }

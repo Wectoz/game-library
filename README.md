@@ -15,7 +15,7 @@ played and what rating you gave.
 | `database/generate_data.py` | makes `data.sql` |
 | `compose.yaml` | starts MySQL with Docker and loads the two SQL files |
 | `app/` | a small terminal app. All the SQL the app uses is in `app/app.py` |
-| `web/` | the same app as a web page. No SQL here |
+| `web/` | the same app as a web page that looks like a game launcher. No SQL here |
 
 ## The database
 
@@ -23,7 +23,7 @@ played and what rating you gave.
 
 | Table | What it holds |
 |---|---|
-| `Users` | username, email, date they joined |
+| `Users` | username, email, password hash, date they joined |
 | `Games` | title, developer, release year |
 | `Genres` | genre names |
 | `Platforms` | platform name and who makes it |
@@ -65,8 +65,11 @@ Rules the database checks:
   what the user types is sent as a value and never as SQL.
 - **Referential integrity:** foreign keys stop rows from pointing at a user,
   game or platform that doesn't exist.
-- **Not included:** users have no passwords, and the database password is
-  written in `schema.sql`. That is fine for a school project but not for a
+- **Passwords:** the database only stores a hash of each password, made with
+  scrypt and a random salt in `app/app.py`. A hash can't be turned back into
+  the password.
+- **Not included:** the database password is written in `schema.sql`, and the
+  web page has no https. That is fine for a school project but not for a
   real system.
 
 ## How to run it
@@ -105,9 +108,27 @@ python web/web.py
 ```
 
 Log in with a username from the test data, for example `anton.johansson`.
+Every test user has the password `password`. You can also register a new user.
+
+On the web page you can:
+
+- see your library as a grid of covers, with your hours and status
+- search for games and add them
+- change status and rating, log play time and remove a game
+- tick "Keep me signed in" to stay logged in for 31 days
+- open "Show the SQL behind this page" to see the queries the page just ran
+
+Each game has a coloured cover. To get real cover pictures, run
+`python web/get_covers.py` once. It downloads them from Steam and Wikipedia.
+
+Quick checks: `python app/test_app.py` and `python web/test_web.py`.
 
 ## AI disclaimer
 
 AI was used for the test data (`database/generate_data.py` and
-`database/data.sql`) and for the web page in `web/`. The games in the test
-data are real. The users, ratings and play sessions are made up.
+`database/data.sql`), for the web page in `web/`, and for the password and
+register code in `app/app.py`.
+
+The games in the test data are real. The users, emails, ratings and play
+sessions are made up, and every test user has the same password. The cover
+pictures belong to the game publishers and are not part of this repository.
