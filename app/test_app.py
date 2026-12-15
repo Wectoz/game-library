@@ -7,15 +7,33 @@ import app
 db = app.connect()
 cur = db.cursor()
 
-assert app.find_user(cur, "anton.johansson") == 1
-assert app.find_user(cur, "nobody") is None
+assert app.log_in(cur, "anton.johansson", "password") == 1
+assert app.log_in(cur, "anton.johansson", "wrong") is None
+assert app.log_in(cur, "nobody", "password") is None
 assert len(app.search_games(cur, "the", 1)) > 0
+cur.execute("SELECT COUNT(u.user_id) FROM Users AS u")
+users_before = cur.fetchone()[0]
 
 # an SQL injection attempt is just a search text that matches nothing
 assert app.search_games(cur, "'; DROP TABLE Users; --", 1) == []
-assert app.find_user(cur, "' OR '1'='1") is None
+assert app.log_in(cur, "' OR '1'='1", "password") is None
 cur.execute("SELECT COUNT(u.user_id) FROM Users AS u")
-assert cur.fetchone()[0] == 50
+assert cur.fetchone()[0] == users_before
+
+cur.execute("DELETE FROM Users AS u WHERE u.username = 'new.user'")  # in case an earlier run stopped halfway
+new_id = app.register(cur, "new.user", "new.user@example.com", "long enough")
+assert app.log_in(cur, "new.user", "long enough") == new_id
+assert app.log_in(cur, "new.user", "wrong") is None
+cur.execute("SELECT u.password_hash FROM Users AS u WHERE u.user_id = %s", (new_id,))
+assert "long enough" not in cur.fetchone()[0]  # the password itself is not stored
+try:
+    app.register(cur, "new.user", "other@example.com", "long enough")  # same username twice
+    raise AssertionError("the database should have refused this")
+except mysql.connector.Error:
+    pass
+cur.execute("DELETE FROM Users AS u WHERE u.user_id = %s", (new_id,))
+assert app.check_new_user("new.user", "new.user@example.com", "short") is not None
+assert app.check_new_user("new.user", "new.user@example.com", "long enough") is None
 
 app.remove_game(cur, 1, 40)  # in case an earlier run stopped halfway
 before = len(app.show_library(cur, "anton.johansson"))

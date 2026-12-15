@@ -2,7 +2,10 @@
 #
 # Every query uses %s placeholders, so what the user types is sent as data
 # and can't change the SQL (protects against SQL injection).
+import hashlib
+import hmac
 import os
+from getpass import getpass
 
 import mysql.connector
 
@@ -21,13 +24,49 @@ def connect():
     )
 
 
-def find_user(cur, username):
+def hash_password(password, salt=None):
+    # scrypt is slow on purpose, so guessing passwords takes a long time.
+    # The salt is random, so two users with the same password get different hashes.
+    salt = salt or os.urandom(16)
+    digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32)
+    return salt.hex() + ":" + digest.hex()
+
+
+def check_password(password, stored):
+    # hashes the typed password with the same salt and compares the two
+    salt = bytes.fromhex(stored.split(":")[0])
+    return hmac.compare_digest(hash_password(password, salt), stored)
+
+
+def check_new_user(username, email, password):
+    # returns what is wrong, or None if it is fine
+    if not username:
+        return "Type a username."
+    if "@" not in email:
+        return "Type an email address."
+    if len(password) < 8:
+        return "The password must be at least 8 characters."
+    return None
+
+
+def log_in(cur, username, password):
     cur.execute(
-        "SELECT u.user_id FROM Users AS u WHERE u.username = %s",
+        "SELECT u.user_id, u.password_hash FROM Users AS u WHERE u.username = %s",
         (username,),
     )
     row = cur.fetchone()
-    return row[0] if row else None
+    if row and check_password(password, row[1]):
+        return row[0]
+    return None
+
+
+def register(cur, username, email, password):
+    cur.execute(
+        """INSERT INTO Users (username, email, password_hash, joined_on)
+           VALUES (%s, %s, %s, CURRENT_DATE)""",
+        (username, email, hash_password(password)),
+    )
+    return cur.lastrowid
 
 
 def search_games(cur, text, page):
@@ -134,11 +173,27 @@ def main():
     db = connect()
     cur = db.cursor()
 
+    new = input("1. Log in\n2. Register\n> ").strip() == "2"
     username = input("Username: ").strip()
-    user_id = find_user(cur, username)
-    if user_id is None:
-        print("No user with that name.")
-        return
+    password = getpass("Password: ")
+    if new:
+        email = input("Email: ").strip()
+        problem = check_new_user(username, email, password)
+        if problem:
+            print(problem)
+            return
+        try:
+            user_id = register(cur, username, email, password)
+            db.commit()
+        except mysql.connector.Error as err:
+            # e.g. the username or email is taken
+            print(f"The database refused that: {err.msg}")
+            return
+    else:
+        user_id = log_in(cur, username, password)
+        if user_id is None:
+            print("Wrong username or password.")
+            return
 
     while True:
         print(MENU)
