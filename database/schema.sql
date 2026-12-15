@@ -1,4 +1,4 @@
--- Game library: tables, views and the app user.
+-- Game library: tables, views, a stored procedure and the app user.
 -- Run by Docker on first start (see compose.yaml). Drops the database first.
 
 DROP DATABASE IF EXISTS GameLibraryDB;

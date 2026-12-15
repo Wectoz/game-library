@@ -7,6 +7,10 @@ USE GameLibraryDB;
 -- a new user adds a game and plays it once.
 -- id 999 is written out so the rows are easy to find. Game 4 is Hades, platform 1 is PC.
 -- The hash is for the password: password. The app makes it, see hash_password in app/app.py.
+-- The DELETE first removes the user if an earlier run stopped halfway.
+DELETE FROM Users AS u
+WHERE u.user_id = 999;
+
 INSERT INTO Users (user_id, username, email, password_hash, joined_on)
 VALUES (999, 'test.user', 'test.user@example.com',
         '7465737420646174612073616c742e2e:fd6a2552110560a53e2ac2f4825061fa24d8e4cb3df6237b5ae54ddf6fb54304',
