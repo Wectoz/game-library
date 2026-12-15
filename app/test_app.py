@@ -7,8 +7,8 @@ import app
 db = app.connect()
 cur = db.cursor()
 
-assert app.log_in(cur, "anton.johansson", "password") == 1
-assert app.log_in(cur, "anton.johansson", "wrong") is None
+assert app.log_in(cur, "nightowl", "password") == 1
+assert app.log_in(cur, "nightowl", "wrong") is None
 assert app.log_in(cur, "nobody", "password") is None
 assert len(app.search_games(cur, "the", 1)) > 0
 cur.execute("SELECT COUNT(u.user_id) FROM Users AS u")
@@ -36,9 +36,9 @@ assert app.check_new_user("new.user", "new.user@example.com", "short") is not No
 assert app.check_new_user("new.user", "new.user@example.com", "long enough") is None
 
 app.remove_game(cur, 1, 40)  # in case an earlier run stopped halfway
-before = len(app.show_library(cur, "anton.johansson"))
+before = len(app.show_library(cur, "nightowl"))
 app.add_game(cur, 1, 40, 1)
-assert len(app.show_library(cur, "anton.johansson")) == before + 1
+assert len(app.show_library(cur, "nightowl")) == before + 1
 
 for bad in (lambda: app.add_game(cur, 1, 40, 1),             # same game twice
             lambda: app.update_game(cur, 1, 40, "playing", 11),  # rating over 10
@@ -53,7 +53,7 @@ assert app.update_game(cur, 1, 40, "completed", 8) == 1
 assert app.log_session(cur, 1, 40, 60) == 1
 assert app.log_session(cur, 1, 39999, 60) == 0
 assert app.remove_game(cur, 1, 40) == 1
-assert len(app.show_library(cur, "anton.johansson")) == before
+assert len(app.show_library(cur, "nightowl")) == before
 
 # the app user is not allowed to drop tables
 try:

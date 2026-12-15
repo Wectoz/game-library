@@ -18,7 +18,7 @@ c = web.web.test_client()
 c.post("/add", data={"game_id": 40, "platform_id": 1})
 assert "Log in" in page(c.get("/"))
 
-who = {"username": "anton.johansson", "password": "password"}
+who = {"username": "nightowl", "password": "password"}
 assert "Wrong username or password" in page(c.post("/login", data={**who, "password": "wrong"}, follow_redirects=True))
 assert "Expires=" not in c.post("/login", data=who).headers["Set-Cookie"]
 assert "Expires=" in c.post("/login", data={**who, "keep": "on"}).headers["Set-Cookie"]  # keep me signed in

@@ -12,7 +12,6 @@ played and what rating you gave.
 | `database/data.sql` | the test data |
 | `database/queries.sql` | example queries |
 | `database/database-diagram.png` | the ER diagram |
-| `database/generate_data.py` | makes `data.sql` |
 | `compose.yaml` | starts MySQL with Docker and loads the two SQL files |
 | `app/` | a small terminal app. All the SQL the app uses is in `app/app.py` |
 | `web/` | the same app as a web page that looks like a game launcher. No SQL here |
@@ -109,7 +108,7 @@ pip install -r web/requirements.txt
 python web/web.py
 ```
 
-Log in with a username from the test data, for example `anton.johansson`.
+Log in with a username from the test data, for example `nightowl`.
 Every test user has the password `password`. You can also register a new user.
 
 On the web page you can:
@@ -127,8 +126,7 @@ Quick checks: `python app/test_app.py` and `python web/test_web.py`.
 
 ## AI disclaimer
 
-AI was used for the test data (`database/generate_data.py` and
-`database/data.sql`), for the web page in `web/`, and for the password and
+AI was used for the test data (`database/data.sql`), for the web page in `web/`, and for the password and
 register code in `app/app.py`.
 
 The games in the test data are real. The users, emails, ratings and play

@@ -118,14 +118,14 @@ ORDER BY p.platform_name ASC, l.status ASC;
 -- what one user is playing right now
 SELECT v.title, v.platform_name, v.total_minutes
 FROM v_library_overview AS v
-WHERE v.username = 'anton.johansson'
+WHERE v.username = 'nightowl'
   AND v.status = 'playing'
 ORDER BY v.title ASC;
 
--- best rated games that at least 5 people own
+-- best rated games that at least 3 people own
 SELECT v.title, v.owners, v.avg_rating
 FROM v_game_stats AS v
-WHERE v.owners >= 5
+WHERE v.owners >= 3
 ORDER BY v.avg_rating DESC, v.title ASC
 LIMIT 10 OFFSET 0;
 
