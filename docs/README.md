@@ -4,6 +4,14 @@ A MySQL 8 database for keeping track of the games you own: which platform
 you have them on, what you are playing, what you have finished, how long you
 played and what rating you gave.
 
+The web page, with your library:
+
+![The library page](images/library.png)
+
+Searching for games to add:
+
+![The search page](images/search.png)
+
 ## Files
 
 | File | What it is |
@@ -121,14 +129,6 @@ On the web page you can:
 - change status and rating, log play time and remove a game
 - tick "Keep me signed in" to stay logged in for 31 days
 - open "Show the SQL behind this page" to see the queries the page just ran
-
-Your library:
-
-![The library page](images/library.png)
-
-Searching for games to add:
-
-![The search page](images/search.png)
 
 Each game has a coloured cover. To get real cover pictures, run
 `python web/get_covers.py` once. It downloads them from Steam and Wikipedia.
