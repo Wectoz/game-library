@@ -4,13 +4,9 @@ A MySQL 8 database for keeping track of the games you own: which platform
 you have them on, what you are playing, what you have finished, how long you
 played and what rating you gave.
 
-The web page, with your library:
+The web page, with your library and the search for games to add:
 
-![The library page](images/library.png)
-
-Searching for games to add:
-
-![The search page](images/search.png)
+<img src="images/library.png" alt="The library page" width="49%"> <img src="images/search.png" alt="The search page" width="49%">
 
 ## Files
 
