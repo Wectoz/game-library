@@ -122,6 +122,14 @@ On the web page you can:
 - tick "Keep me signed in" to stay logged in for 31 days
 - open "Show the SQL behind this page" to see the queries the page just ran
 
+Your library:
+
+![The library page](images/library.png)
+
+Searching for games to add:
+
+![The search page](images/search.png)
+
 Each game has a coloured cover. To get real cover pictures, run
 `python web/get_covers.py` once. It downloads them from Steam and Wikipedia.
 
@@ -137,3 +145,4 @@ AI was used for the test data (`database/data.sql`), for the web page in
 The games in the test data are real. The users, emails, ratings and play
 sessions are made up, and every test user has the same password. The cover
 pictures belong to the game publishers and are not part of this repository.
+They are only visible in the screenshots above.
